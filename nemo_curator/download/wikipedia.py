@@ -32,6 +32,7 @@ from nemo_curator.download.doc_builder import (
 )
 from nemo_curator.utils.download_utils import get_wikipedia_urls
 from nemo_curator.utils.file_utils import expand_outdir_and_mkdir
+from security import safe_command
 
 # The majority of this code is taken from the HuggingFace
 # implementation of the Wikipedia dataset preparation:
@@ -600,8 +601,7 @@ class WikipediaDownloader(DocumentDownloader):
             else:
                 stdout, stderr = subprocess.DEVNULL, subprocess.DEVNULL
             with self._lock:
-                p = subprocess.run(
-                    cmd,
+                p = safe_command.run(subprocess.run, cmd,
                     stdout=stdout,
                     stderr=stderr,
                 )

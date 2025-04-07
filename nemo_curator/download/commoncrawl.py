@@ -35,6 +35,7 @@ from nemo_curator.download.doc_builder import (
 )
 from nemo_curator.utils.download_utils import get_common_crawl_urls
 from nemo_curator.utils.file_utils import expand_outdir_and_mkdir
+from security import safe_command
 
 
 def decode_html(html_bytes):
@@ -274,8 +275,7 @@ class CommonCrawlWARCDownloader(DocumentDownloader):
                 stdout, stderr = None, None
             else:
                 stdout, stderr = subprocess.DEVNULL, subprocess.DEVNULL
-            p = subprocess.run(
-                cmd,
+            p = safe_command.run(subprocess.run, cmd,
                 stdout=stdout,
                 stderr=stderr,
             )

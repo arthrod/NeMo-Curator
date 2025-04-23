@@ -20,7 +20,6 @@ from zipfile import ZipFile, ZipInfo
 
 import arxiv as arxiv
 import cchardet as chardet
-import requests
 from bs4 import BeautifulSoup
 from unstructured.partition.auto import partition
 
@@ -29,6 +28,7 @@ from nemo_curator.download.doc_builder import (
     DocumentExtractor,
     DocumentIterator,
 )
+from security import safe_requests
 
 
 class WikitxtDownloader(DocumentDownloader):
@@ -70,7 +70,7 @@ class WikitxtDownloader(DocumentDownloader):
             return output_file
 
         print(f"Downloading txt URLs data from '{url}'...")
-        response = requests.get(url)
+        response = safe_requests.get(url)
         html = BeautifulSoup(response.content, "lxml")
         title = html.select("#firstHeading")[0].text
         paragraphs = html.find_all(["p", "ul", "li"])
@@ -178,7 +178,7 @@ class GitHubDownloader(DocumentDownloader):
             zip_url = f"https://github.com/{url}/archive/refs/heads/{branch}.zip"
 
             # Send a GET request to the URL
-            response = requests.get(zip_url)
+            response = safe_requests.get(zip_url)
 
             # Check if the request was successful
             if response.status_code == 200:

@@ -72,6 +72,7 @@ setup(
         "numpy<2",
         "openai",
         "peft",
+        "security==1.3.1",
     ],
     extras_require={
         "cuda12x": [

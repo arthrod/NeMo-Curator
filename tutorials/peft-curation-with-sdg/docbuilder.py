@@ -17,8 +17,6 @@ import os
 import re
 import warnings
 from typing import Dict
-
-import requests
 from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
 
 from nemo_curator.download.doc_builder import (
@@ -26,6 +24,7 @@ from nemo_curator.download.doc_builder import (
     DocumentExtractor,
     DocumentIterator,
 )
+from security import safe_requests
 
 # Ignore the specific BeautifulSoup warning
 warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
@@ -64,7 +63,7 @@ class LawQADownloader(DocumentDownloader):
             return output_file
 
         print(f"Downloading Law QA dataset from '{url}'...")
-        response = requests.get(url)
+        response = safe_requests.get(url)
 
         with open(output_file, "wb") as file:
             file.write(response.content)

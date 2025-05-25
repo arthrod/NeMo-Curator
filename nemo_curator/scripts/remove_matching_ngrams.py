@@ -13,7 +13,6 @@
 # limitations under the License.
 
 import argparse
-import pickle
 
 import nemo_curator
 from nemo_curator.datasets import DocumentDataset
@@ -24,6 +23,7 @@ from nemo_curator.utils.file_utils import (
     get_batched_files,
 )
 from nemo_curator.utils.script_utils import ArgumentHelper
+import fickling
 
 
 def main(args):
@@ -37,7 +37,7 @@ def main(args):
     # Each rank read in the task data
     print(f"Reading in matched n-grams from {args.input_matched_ngrams}")
     with open(args.input_matched_ngrams, "rb") as fp:
-        matched_ngram_data = pickle.load(fp)
+        matched_ngram_data = fickling.load(fp)
 
     # Unpack the results from find_matched_ngrams
     matched_ngrams = matched_ngram_data["matched-ngrams"]

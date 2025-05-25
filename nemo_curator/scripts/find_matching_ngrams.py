@@ -20,6 +20,7 @@ from nemo_curator.datasets import DocumentDataset
 from nemo_curator.utils.distributed_utils import get_client, read_data
 from nemo_curator.utils.file_utils import get_all_files_paths_under
 from nemo_curator.utils.script_utils import ArgumentHelper
+import fickling
 
 
 def main(args):
@@ -27,7 +28,7 @@ def main(args):
 
     # Each rank read in the task data
     with open(args.input_task_ngrams, "rb") as fp:
-        task_ngrams = pickle.load(fp)
+        task_ngrams = fickling.load(fp)
 
     decontaminator = nemo_curator.TaskDecontamination(
         [], text_field=args.input_text_field, max_ngram_size=args.max_ngram_size

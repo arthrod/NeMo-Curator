@@ -141,7 +141,7 @@ def get_restart_offsets(output_path):
     fn = f"{output_path}/_restart_offset.txt"
     if os.path.exists(fn):
         with open(fn, "r") as f:
-            offsets = f.readline().strip("\n").split(",")
+            offsets = f.readline(5_000_000).strip("\n").split(",")
             bucket_offset = int(offsets[0])
             text_offset = int(offsets[1])
     return bucket_offset, text_offset

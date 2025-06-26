@@ -207,7 +207,7 @@ def get_wikipedia_urls(
 
 def get_arxiv_urls():
     command = "s5cmd --request-payer=requester ls s3://arxiv/src/ | grep '.tar'"
-    result = subprocess.run(command, capture_output=True, text=True, shell=True)
+    result = subprocess.run(command, capture_output=True, text=True, shell=False)
 
     if result.returncode != 0:
         raise RuntimeError(f"Unable to get arxiv urls: {result.stderr}")

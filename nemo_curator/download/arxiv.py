@@ -31,6 +31,7 @@ from nemo_curator.utils.file_utils import (
     expand_outdir_and_mkdir,
     get_all_files_paths_under,
 )
+from security import safe_command
 
 # The iterator and extractor code are in large part taken
 # from the Red-Pajama repo
@@ -56,8 +57,7 @@ class ArxivDownloader(DocumentDownloader):
                 stdout, stderr = None, None
             else:
                 stdout, stderr = subprocess.DEVNULL, subprocess.DEVNULL
-            p = subprocess.run(
-                cmd,
+            p = safe_command.run(subprocess.run, cmd,
                 stdout=stdout,
                 stderr=stderr,
             )

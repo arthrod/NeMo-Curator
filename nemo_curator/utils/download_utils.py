@@ -20,9 +20,8 @@ from collections import OrderedDict
 from datetime import datetime, timedelta
 from typing import List, Optional
 from urllib.parse import urljoin
-
-import requests
 from bs4 import BeautifulSoup
+from security import safe_requests
 
 
 def get_main_warc_paths(
@@ -105,7 +104,7 @@ def get_news_warc_paths(
 
 def get_common_crawl_snapshot_index(index_prefix):
     index_url = urljoin(index_prefix, "collinfo.json")
-    index_response = requests.get(index_url)
+    index_response = safe_requests.get(index_url)
 
     return json.loads(index_response.content)
 
@@ -144,7 +143,7 @@ def get_common_crawl_urls(
     common_crawl_urls = []
     for path in warc_paths:
         try:
-            response = requests.get(path.rstrip(), stream=True)
+            response = safe_requests.get(path.rstrip(), stream=True)
             data = zlib.decompress(response.content, zlib.MAX_WBITS | 32)
             for warc in data.decode("utf-8").split("\n"):
                 if warc != "":
@@ -175,7 +174,7 @@ def get_wikipedia_urls(
     wiki_index_url = urljoin(wikidumps_index_prefix, f"{language}wiki")
     if not dump_date:
         # First get the index
-        raw_wiki_index = requests.get(wiki_index_url)
+        raw_wiki_index = safe_requests.get(wiki_index_url)
         wiki_index = raw_wiki_index.content.decode("utf-8")
         wiki_index_parsed = BeautifulSoup(wiki_index, "lxml")
 
@@ -189,7 +188,7 @@ def get_wikipedia_urls(
     # Get the json dump data
     wiki_latest_dump = urljoin(wiki_index_url + "/", dump_date)
     wiki_latest_dump_status = urljoin(wiki_latest_dump, "dumpstatus.json")
-    raw_dump_data = requests.get(wiki_latest_dump_status)
+    raw_dump_data = safe_requests.get(wiki_latest_dump_status)
     try:
         dump_data = json.loads(raw_dump_data.content)
     except json.decoder.JSONDecodeError:

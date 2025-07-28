@@ -15,13 +15,12 @@
 import os
 from typing import Set, Tuple
 
-import requests
-
 from nemo_curator.download.doc_builder import (
     DocumentDownloader,
     DocumentExtractor,
     DocumentIterator,
 )
+from security import safe_requests
 
 
 class TinyStoriesDownloader(DocumentDownloader):
@@ -43,7 +42,7 @@ class TinyStoriesDownloader(DocumentDownloader):
             return output_file
 
         print(f"Downloading TinyStories dataset from '{url}'...")
-        response = requests.get(url)
+        response = safe_requests.get(url)
 
         with open(output_file, "wb") as file:
             file.write(response.content)

@@ -16,13 +16,12 @@ import os
 import re
 from typing import Dict
 
-import requests
-
 from nemo_curator.download.doc_builder import (
     DocumentDownloader,
     DocumentExtractor,
     DocumentIterator,
 )
+from security import safe_requests
 
 
 class EmailsDownloader(DocumentDownloader):
@@ -44,7 +43,7 @@ class EmailsDownloader(DocumentDownloader):
             return output_file
 
         print(f"Downloading Enron emails dataset from '{url}'...")
-        response = requests.get(url)
+        response = safe_requests.get(url)
 
         with open(output_file, "wb") as file:
             file.write(response.content)

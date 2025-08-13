@@ -17,7 +17,6 @@ import codecs
 import os
 import re
 import subprocess
-import xml.etree.cElementTree as etree
 from urllib.parse import quote, urlparse
 
 import mwparserfromhell
@@ -32,6 +31,7 @@ from nemo_curator.download.doc_builder import (
 )
 from nemo_curator.utils.download_utils import get_wikipedia_urls
 from nemo_curator.utils.file_utils import expand_outdir_and_mkdir
+import defusedxml.ElementTree
 
 # The majority of this code is taken from the HuggingFace
 # implementation of the Wikipedia dataset preparation:
@@ -624,7 +624,7 @@ class WikipediaIterator(DocumentIterator):
         bname = os.path.split(file_path)[-1]
         input_file = bz2.BZ2File(filename=file_path)
         utf_f = codecs.getreader("utf-8")(input_file)
-        context = etree.iterparse(utf_f, events=("end",))
+        context = defusedxml.ElementTree.iterparse(utf_f, events=("end",))
 
         for i, (unused_event, elem) in enumerate(context):
             if not elem.tag.endswith("page"):
